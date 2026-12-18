@@ -70,3 +70,23 @@ Do not use for: refactoring, writing scripts from scratch, debugging business lo
 2. Pick the best match (ID format: `/org/project`) by: exact name match, description relevance, code snippet count, source reputation (High/Medium preferred), and benchmark score (higher is better). If results don't look right, try alternate names or queries (e.g., "next.js" not "nextjs", or rephrase the question). Use version-specific IDs when the user mentions a version
 3. `query-docs` with the selected library ID and the user's full question (not single words), scoped to a single concept. If the question spans multiple distinct concepts (e.g. routing and auth and caching), make a separate `query-docs` call per concept with the same library ID, unless the question is about how the concepts interact — combined queries dilute ranking and return shallow results for each topic
 4. Answer using the fetched docs
+
+## GitHub
+
+Use the GitHub MCP server to interact with GitHub whenever the user asks to inspect or manage remote repositories, issues, pull requests, code search, Actions workflows, or security alerts. Prefer this over asking the user to manually look things up or copy-paste content from GitHub.
+
+Do not use for: reading or searching files that are already checked out locally, running local git inspections (`git status`, `git diff`, `git log`), or when the user merely mentions a repo, issue, or PR in passing without asking you to act on it.
+
+### When to use which capabilities
+
+- **Repositories & code**: inspecting remote repos not cloned locally, reading remote files/branches/commits, or searching code across GitHub.
+- **Issues**: searching, reading, creating, updating, commenting on, or labeling GitHub issues.
+- **Pull requests**: listing PRs, inspecting diffs/reviews/checks/comments, creating or updating PRs, submitting reviews, or merging.
+- **Actions & security**: inspecting workflow runs, CI logs, or Dependabot/code scanning alerts (when those toolsets are enabled).
+
+### Steps
+
+1. Determine the target `owner/repo` from the current repository's git remote or the user's prompt; search if ambiguous.
+2. Identify the operation type: read/search or write.
+3. Keep searches targeted (filter by repo, state, author, or labels) rather than running overly broad queries.
+4. Before performing write or state-changing actions (creating/updating issues or PRs, posting comments/reviews, merging, or triggering workflows), confirm the target repository and key details with the user if not explicitly requested.
