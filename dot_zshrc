@@ -25,3 +25,13 @@ compinit
 
 # Oh My ZSH init
 . $ZSH/oh-my-zsh.sh
+
+# Flutter
+
+export PATH=$PATH:$HOME/.local/flutter/bin
+
+# ASDF dotnet
+if [ -f "$ASDF_DATA_DIR/plugins/dotnet/set-dotnet-env.zsh" ]; then
+    . "$ASDF_DATA_DIR/plugins/dotnet/set-dotnet-env.zsh"
+    asdf_update_dotnet_home
+fi
