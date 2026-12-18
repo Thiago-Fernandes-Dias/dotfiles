@@ -1,4 +1,9 @@
 {
+  "allowNonWorkspaceAccess": true,
+  "altScreenMode": "always",
   "colorScheme": "dark",
-  "toolPermission": "request-review"
+  "pickerGrouping": "grouped",
+  "trustedWorkspaces": [
+    "/Users/thiago"
+  ]
 }
