@@ -12,7 +12,7 @@
       "url": "https://mcp.context7.com/mcp",
       "enabled": true,
       "headers": {
-        "CONTEXT7_API_KEY": "<CONTEXT7_API_KEY"
+        "CONTEXT7_API_KEY": "<CONTEXT7_API_KEY>"
       }
     },
     "jira": {
@@ -24,11 +24,20 @@
         "Authorization": "Bearer <ATLASSIAN_API_TOKEN>"
       }
     },
-    "playwright": {
+    "github": {
+      "type": "remote",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "enabled": true,
+      "oauth": false,
+      "headers": {
+        "Authorization": "Bearer <GITHUB_TOKEN>"
+      }
+    },
+    "agent-browser": {
       "type": "local",
       "command": [
-        "npx",
-        "@playwright/mcp@latest"
+        "agent-browser",
+        "mcp"
       ],
       "enabled": true
     }
